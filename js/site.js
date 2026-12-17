@@ -98,3 +98,17 @@
     render('all');
   }
 })();
+
+// Inbound chat belongs on the four public enquiry pages only.
+(function () {
+  'use strict';
+  const pages = ['/', '/index.html', '/sell.html', '/buy.html', '/founding-growers.html'];
+  if (!pages.includes(window.location.pathname)) return;
+  if (document.querySelector('script[data-widget-id="6b206035997a66bd187b7dd5"]')) return;
+  const chat = document.createElement('script');
+  chat.src = 'https://widgets.leadconnectorhq.com/loader.js';
+  chat.dataset.resourcesUrl = 'https://widgets.leadconnectorhq.com/chat-widget/loader.js';
+  chat.dataset.widgetId = '6b206035997a66bd187b7dd5';
+  chat.async = true;
+  document.body.appendChild(chat);
+})();
