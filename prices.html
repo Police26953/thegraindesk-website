@@ -4,8 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Grain prices and current bids | The Grain Desk</title>
-<meta name="description" content="Request a fresh grain bid by grade, volume, location and delivery window. Check the basis and costs of each offer.">
+<title>Compare Grain Prices and Ex-Farm Bids | The Grain Desk</title>
+<meta name="description" content="Compare ex-farm and delivered grain prices after freight and handling. Use the bid calculator, then ask Jack about a current bid for your grade and location.">
+<link rel="canonical" href="https://www.thegraindesk.com.au/prices.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Grain Desk">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Compare Grain Prices and Ex-Farm Bids | The Grain Desk">
+<meta property="og:description" content="Compare ex-farm and delivered grain prices after freight and handling. Use the bid calculator, then ask Jack about a current bid for your grade and location.">
+<meta property="og:url" content="https://www.thegraindesk.com.au/prices.html">
+<meta property="og:image" content="https://www.thegraindesk.com.au/assets/hero-night-harvest.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.thegraindesk.com.au/#organisation","name":"The Grain Desk","url":"https://www.thegraindesk.com.au/","logo":"https://www.thegraindesk.com.au/assets/grainbroker-icon.png","telephone":"+61414503466","areaServed":["New South Wales","Victoria","Queensland"],"contactPoint":[{"@type":"ContactPoint","contactType":"Grower enquiries","email":"growers@thegraindesk.com.au"},{"@type":"ContactPoint","contactType":"Buyer enquiries","email":"buyers@thegraindesk.com.au"}]},{"@type":"WebSite","@id":"https://www.thegraindesk.com.au/#website","url":"https://www.thegraindesk.com.au/","name":"The Grain Desk","publisher":{"@id":"https://www.thegraindesk.com.au/#organisation"}},{"@type":"WebPage","@id":"https://www.thegraindesk.com.au/prices.html#page","url":"https://www.thegraindesk.com.au/prices.html","name":"Compare Grain Prices and Ex-Farm Bids | The Grain Desk","description":"Compare ex-farm and delivered grain prices after freight and handling. Use the bid calculator, then ask Jack about a current bid for your grade and location.","inLanguage":"en-AU","isPartOf":{"@id":"https://www.thegraindesk.com.au/#website"},"publisher":{"@id":"https://www.thegraindesk.com.au/#organisation"}}]}</script>
+<style>.nav-links{gap:clamp(12px,1.6vw,24px)}.nav-links a{white-space:nowrap}.reading ul{padding-left:1.35em}.reading li{margin:.7em 0}.reading .notice{background:#f4f6ef}.reading .actions{margin-bottom:1.5em}.band .actions .btn-buyer{color:white}.hero-ctas .fg-link{color:#d9f2b9;text-underline-offset:4px;font-weight:600}.reading a:not(.btn-register),.fine a{text-underline-offset:3px}@media(min-width:861px) and (max-width:980px){.nav-links{gap:11px}.nav-links a{font-size:13px}.nav-cta{padding:9px!important}.logo span{font-size:17px}}@media(max-width:860px){.nav-links{gap:20px}}</style>
+
 <link rel="icon" type="image/png" href="assets/grainbroker-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +30,8 @@
 <header>
   <div class="container">
     <nav aria-label="Main">
-      <a class="logo" href="index.html">
-        <img src="assets/grainbroker-icon.png" alt="">
+      <a class="logo" href="./">
+        <img src="assets/grainbroker-icon.png" alt="" width="40" height="40" style="object-fit:contain">
         <span>The Grain <b>Desk</b></span>
       </a>
       <button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
@@ -26,7 +39,7 @@
         <li><a href="sell.html">Sell grain</a></li>
         <li><a href="buy.html">Buy grain</a></li>
         <li><a aria-current="page" href="prices.html">Grain prices</a></li>
-        <li><a href="news.html">Market archive</a></li>
+        <li><a href="founding-growers.html">Founding Growers</a></li>
         <li><a href="about.html">About</a></li>
         <li><a class="nav-cta" href="tel:+61414503466">0414 503 466</a></li>
       </ul>
@@ -37,7 +50,7 @@
 <section class="price-strip">
  <div class="container">
   <p class="eyebrow">East coast grain &nbsp; / &nbsp; <span data-market-day>Market check</span></p>
-  <h1 class="section-title">Grain prices</h1>
+  <h1 class="section-title">Grain prices and current bids</h1>
   <p class="intro">A bid depends on grade, tonnes, location and delivery dates. Jack can check what buyers are offering for your parcel.</p>
   <div id="bids" aria-live="polite">
    <p class="notice" id="no-bids">No verified prices are posted for today. Call Jack for a current bid.</p>
@@ -57,15 +70,46 @@
 <section><div class="container"><h2 class="section-title">Comparing two offers</h2>
  <p class="section-sub">Start with the same grain, grade and harvest season. Check what each offer leaves you per tonne.</p>
  <div class="steps"><div class="step"><span class="num">01</span><h3>Check the basis</h3><p>Is the bid ex farm, delivered or for grain held in storage? Check where the buyer takes delivery.</p></div>
-<div class="step"><span class="num">02</span><h3>Allow for costs</h3><p>Confirm freight, handling, storage, quality adjustments and brokerage before comparing the two prices.</p></div>
+<div class="step"><span class="num">02</span><h3>Allow for costs</h3><p>Confirm freight, handling, storage and quality adjustments before comparing the two prices.</p></div>
 <div class="step"><span class="num">03</span><h3>Confirm the timing</h3><p>Ask when the grain needs to move, how long the bid stands and when the buyer will pay.</p></div></div>
 </div></section>
+<section id="compare" style="background:#f5f5f5;scroll-margin-top:72px"><div class="container">
+ <p class="eyebrow">Grower tool &nbsp; / &nbsp; AUD per tonne</p>
+ <h2 class="section-title">Ex-farm or delivered?</h2>
+ <p class="section-sub">Compare bids for the same grade, parcel and tax basis. Enter only costs you would pay under each offer. Leave costs at zero if the buyer covers them. The figures stay on your device.</p>
+ <style>.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:1rem}.compare-grid fieldset{border:1px solid #dce4d4;border-radius:12px;padding:22px;background:white;min-width:0}.compare-grid legend{font-weight:700;background:#1b2a00;color:white;padding:.45rem .9rem;border-radius:6px}.compare-grid label{font-weight:600;display:block;margin:.65rem 0}.compare-grid input{display:block;width:100%;border:1px solid #a9b39d;padding:12px;border-radius:6px;font:inherit;margin-top:6px}.comparison{background:#1b2a00;color:#fff;padding:1.15rem 1.4rem;margin:1rem 0;border-radius:10px;display:block;font-weight:600}.comparison:focus{outline:3px solid #a5d66a}#clear-bids{background:transparent;border:0;cursor:pointer;text-decoration:underline;font-family:inherit;color:#243815;font-size:1rem}</style>
+ <div class="compare-grid">
+  <fieldset><legend>Ex-farm offer</legend><label>Bid ($/t)<input type="number" id="farm-bid" inputmode="decimal" min="0" step="0.01" placeholder="Enter bid"></label><label>Your costs ($/t)<input type="number" id="farm-cost" inputmode="decimal" min="0" step="0.01" value="0"></label></fieldset>
+  <fieldset><legend>Delivered offer</legend><label>Bid ($/t)<input type="number" id="del-bid" inputmode="decimal" min="0" step="0.01" placeholder="Enter bid"></label><label>Your freight and other costs ($/t)<input type="number" id="del-cost" inputmode="decimal" min="0" step="0.01" value="0"></label></fieldset>
+ </div>
+ <output id="net-compare" class="comparison" aria-live="polite">Enter both bids to compare the net return per tonne.</output>
+ <button type="button" id="clear-bids">Clear figures</button>
+ <p class="fine" style="margin-top:1rem">Each net return is the bid less your entered costs. Check grade tolerances, deductions, settlement and timing with the buyer before agreeing. <a href="what-is-a-grain-broker.html">Read the grower’s guide</a>.</p>
+</div></section>
+<script>
+(function(){
+ const fields=['farm-bid','farm-cost','del-bid','del-cost'].map(id=>document.getElementById(id));
+ const summary=document.getElementById('net-compare'), prompt=summary.textContent;
+ const money=c=>(c/100).toLocaleString('en-AU',{style:'currency',currency:'AUD'});
+ function calc(){
+   if(fields.some(f=>!f.validity.valid || (f.value && !/^\d{1,7}(?:\.\d{1,2})?$/.test(f.value)))){
+     summary.textContent='Use non-negative amounts with up to two decimal places.';return;
+   }
+   if(fields.some(f=>f.value==='')){summary.textContent=prompt;return;}
+   const [a,b,c,d]=fields.map(f=>Math.round(Number(f.value)*100));
+   const farm=a-b,del=c-d,difference=Math.abs(farm-del);
+   summary.textContent='Ex farm '+money(farm)+'/t · Delivered '+money(del)+'/t. '+(difference?(farm>del?'Ex farm':'Delivered')+' returns '+money(difference)+' more per tonne.':'Both offers return the same amount per tonne.');
+ }
+ fields.forEach(f=>f.addEventListener('input',calc));
+ document.getElementById('clear-bids').addEventListener('click',()=>{fields.forEach((f,i)=>{f.value=i%2?'0':'';});calc();fields[0].focus();});
+})();
+</script>
 </main>
 <footer>
   <div class="container">
     <div class="foot-grid">
       <div>
-        <a class="logo" href="index.html" style="margin-bottom:14px">
+        <a class="logo" href="./" style="margin-bottom:14px">
           <img src="assets/grainbroker-icon.png" alt="" style="height:34px">
           <span style="font-size:18px">The Grain <b>Desk</b></span>
         </a>
@@ -73,12 +117,14 @@
       </div>
       <div>
         <h4>Growers</h4>
+        <a href="founding-growers.html">Founding Growers</a>
         <a href="sell.html">Register your grain</a>
         <a href="prices.html">Grain prices</a>
         <a href="news.html">Market archive</a>
       </div>
       <div>
         <h4>Buyers</h4>
+        <a href="what-is-a-grain-broker.html">What is a grain broker?</a>
         <a href="buy.html">Register requirements</a>
         <a href="about.html">How we work</a>
       </div>

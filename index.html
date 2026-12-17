@@ -4,8 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>The smarter way to trade grain | The Grain Desk</title>
-<meta name="description" content="Buy or sell grain across eastern Australia. Jack checks each enquiry and brings buyers and growers together privately.">
+<title>Grain Broker for Eastern Australia | The Grain Desk</title>
+<meta name="description" content="Selling grain or sourcing a load? Talk to Jack Harrington, a grain broker connecting growers with buyers in NSW, Victoria and Queensland. Explore Founding Growers.">
+<link rel="canonical" href="https://www.thegraindesk.com.au/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Grain Desk">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Grain Broker for Eastern Australia | The Grain Desk">
+<meta property="og:description" content="Selling grain or sourcing a load? Talk to Jack Harrington, a grain broker connecting growers with buyers in NSW, Victoria and Queensland. Explore Founding Growers.">
+<meta property="og:url" content="https://www.thegraindesk.com.au/">
+<meta property="og:image" content="https://www.thegraindesk.com.au/assets/hero-night-harvest.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.thegraindesk.com.au/#organisation","name":"The Grain Desk","url":"https://www.thegraindesk.com.au/","logo":"https://www.thegraindesk.com.au/assets/grainbroker-icon.png","telephone":"+61414503466","areaServed":["New South Wales","Victoria","Queensland"],"contactPoint":[{"@type":"ContactPoint","contactType":"Grower enquiries","email":"growers@thegraindesk.com.au"},{"@type":"ContactPoint","contactType":"Buyer enquiries","email":"buyers@thegraindesk.com.au"}]},{"@type":"WebSite","@id":"https://www.thegraindesk.com.au/#website","url":"https://www.thegraindesk.com.au/","name":"The Grain Desk","publisher":{"@id":"https://www.thegraindesk.com.au/#organisation"}},{"@type":"WebPage","@id":"https://www.thegraindesk.com.au/#page","url":"https://www.thegraindesk.com.au/","name":"Grain Broker for Eastern Australia | The Grain Desk","description":"Selling grain or sourcing a load? Talk to Jack Harrington, a grain broker connecting growers with buyers in NSW, Victoria and Queensland. Explore Founding Growers.","inLanguage":"en-AU","isPartOf":{"@id":"https://www.thegraindesk.com.au/#website"},"publisher":{"@id":"https://www.thegraindesk.com.au/#organisation"}}]}</script>
+<link rel="preload" as="image" href="assets/hero-night-harvest.png" fetchpriority="high">
+<style>.nav-links{gap:clamp(12px,1.6vw,24px)}.nav-links a{white-space:nowrap}.reading ul{padding-left:1.35em}.reading li{margin:.7em 0}.reading .notice{background:#f4f6ef}.reading .actions{margin-bottom:1.5em}.band .actions .btn-buyer{color:white}.hero-ctas .fg-link{color:#d9f2b9;text-underline-offset:4px;font-weight:600}.reading a:not(.btn-register),.fine a{text-underline-offset:3px}@media(min-width:861px) and (max-width:980px){.nav-links{gap:11px}.nav-links a{font-size:13px}.nav-cta{padding:9px!important}.logo span{font-size:17px}}@media(max-width:860px){.nav-links{gap:20px}}</style>
+
 <link rel="icon" type="image/png" href="assets/grainbroker-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +31,8 @@
 <header>
   <div class="container">
     <nav aria-label="Main">
-      <a class="logo" href="index.html">
-        <img src="assets/grainbroker-icon.png" alt="">
+      <a class="logo" href="./">
+        <img src="assets/grainbroker-icon.png" alt="" width="40" height="40" style="object-fit:contain">
         <span>The Grain <b>Desk</b></span>
       </a>
       <button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
@@ -26,7 +40,7 @@
         <li><a href="sell.html">Sell grain</a></li>
         <li><a href="buy.html">Buy grain</a></li>
         <li><a href="prices.html">Grain prices</a></li>
-        <li><a href="news.html">Market archive</a></li>
+        <li><a href="founding-growers.html">Founding Growers</a></li>
         <li><a href="about.html">About</a></li>
         <li><a class="nav-cta" href="tel:+61414503466">0414 503 466</a></li>
       </ul>
@@ -36,8 +50,8 @@
 <main>
 <div class="hero">
   <div class="hero-media" style="background-image:url('assets/hero-night-harvest.png'),radial-gradient(120% 90% at 70% 15%, #2E4210 0%, #1B2A00 60%, #0F1800 100%)"></div>
-  <video id="hero-a" class="hero-media" style="object-fit:cover;width:100%;height:100%;opacity:0;transition:opacity .6s" muted playsinline preload="auto" src="assets/hero-loop-a.mp4"></video>
-  <video id="hero-b" class="hero-media" style="object-fit:cover;width:100%;height:100%;opacity:0" muted playsinline preload="auto" src="assets/hero-loop-b.mp4"></video>
+  <video id="hero-a" class="hero-media" style="object-fit:cover;width:100%;height:100%;opacity:0;transition:opacity .6s" muted playsinline preload="none" data-src="assets/hero-loop-a.mp4"></video>
+  <video id="hero-b" class="hero-media" style="object-fit:cover;width:100%;height:100%;opacity:0" muted playsinline preload="none" data-src="assets/hero-loop-b.mp4"></video>
   <div class="hero-scrim"></div>
   <div class="container">
     <div class="hero-inner rise">
@@ -47,6 +61,7 @@
       <div class="hero-ctas">
         <a class="btn-register" href="sell.html">Sell grain</a>
         <a class="btn-buyer" href="buy.html">Buy grain</a>
+        <a class="fg-link" href="founding-growers.html">Explore Founding Growers &#8594;</a>
       </div>
     </div>
   </div>
@@ -54,18 +69,18 @@
 
 
 <section><div class="container">
- <h2 class="section-title">From the first call to settlement</h2>
- <p class="section-sub">You deal with Jack Harrington at The Grain Desk. Your enquiry goes straight to his private desk.</p>
+ <h2 class="section-title">How your grain broker works</h2>
+ <p class="section-sub">You deal with Jack Harrington at The Grain Desk. He checks your enquiry privately. <a href="what-is-a-grain-broker.html">What does a grain broker do?</a></p>
  <div class="steps"><div class="step"><span class="num">01</span><h3>Tell Jack about the grain</h3><p>Register a parcel or tell Jack the grade, volume and delivery window you need.</p></div>
 <div class="step"><span class="num">02</span><h3>Review the match</h3><p>Jack checks the details on both sides. The desk flags compatible parcels for him to review and discuss with you.</p></div>
 <div class="step"><span class="num">03</span><h3>Agree on the deal</h3><p>You decide on price, freight and timing. Jack tracks the accepted loads and checks settlement against the dockets.</p></div></div>
 </div></section>
 <section class="band"><div class="container band-grid"><div>
  <p class="eyebrow">For growers &nbsp; / &nbsp; <span data-harvest>Harvest</span></p>
- <h2>In the silo or coming off the header?</h2>
+ <h2>Become a Founding Grower</h2>
  <p>Tell Jack where your grain is stored and when it can move. He’ll check the market privately, whether it’s this harvest or carryover grain.</p>
- <p>Standard brokerage is $3 per tonne plus GST where applicable. The grower pays only on completed sales.</p><div class="actions"><a class="btn-register" href="sell.html">Register your grain</a></div>
- </div><img src="assets/hero-night-harvest.png" alt="Harvest machinery working in the paddock at night" loading="lazy"></div>
+ <p>Jack is inviting ten farming businesses to help shape The Grain Desk. Start with a conversation and tell him what would make selling easier.</p><div class="actions"><a class="btn-register" href="founding-growers.html">How the plan works</a></div>
+ </div><img src="assets/hero-night-harvest.png" alt="Harvest machinery working in the paddock at night" loading="lazy" decoding="async"></div>
 </section>
 <section class="price-strip">
  <div class="container">
@@ -97,7 +112,7 @@
   <div class="container">
     <div class="foot-grid">
       <div>
-        <a class="logo" href="index.html" style="margin-bottom:14px">
+        <a class="logo" href="./" style="margin-bottom:14px">
           <img src="assets/grainbroker-icon.png" alt="" style="height:34px">
           <span style="font-size:18px">The Grain <b>Desk</b></span>
         </a>
@@ -105,12 +120,14 @@
       </div>
       <div>
         <h4>Growers</h4>
+        <a href="founding-growers.html">Founding Growers</a>
         <a href="sell.html">Register your grain</a>
         <a href="prices.html">Grain prices</a>
         <a href="news.html">Market archive</a>
       </div>
       <div>
         <h4>Buyers</h4>
+        <a href="what-is-a-grain-broker.html">What is a grain broker?</a>
         <a href="buy.html">Register requirements</a>
         <a href="about.html">How we work</a>
       </div>
@@ -138,8 +155,11 @@
   var a = document.getElementById("hero-a"), b = document.getElementById("hero-b");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var HERO_SPEED = 0.7; // 1 = natural speed; lower = slower, more cinematic
-  if (a && b && !reduced) {
+  if (a && b && !reduced && !window.matchMedia("(max-width: 860px)").matches && !(navigator.connection && navigator.connection.saveData)) {
     var failed = false;
+    function startVideo() { a.src = a.dataset.src; a.load(); }
+    a.addEventListener("playing", function () { if (!b.getAttribute("src")) b.src = b.dataset.src; }, { once: true });
+    if (document.readyState === "complete") startVideo(); else window.addEventListener("load", startVideo, { once: true });
     a.playbackRate = HERO_SPEED;
     b.playbackRate = HERO_SPEED;
     [a, b].forEach(function (v) { v.onerror = function () { failed = true; a.style.opacity = b.style.opacity = 0; }; });
