@@ -1,332 +1,100 @@
-// The Grain Desk shared behaviour
+// Calendar and quote validation are shared by the home page and price board.
 (function () {
-  // Mobile nav
-  var btn = document.querySelector(".menu-btn");
-  var links = document.querySelector(".nav-links");
-  if (btn && links) {
-    btn.addEventListener("click", function () {
-      links.classList.toggle("open");
-      btn.setAttribute("aria-expanded", links.classList.contains("open"));
-    });
+  'use strict';
+  const zone = 'Australia/Sydney';
+  const local = new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  const display = new Intl.DateTimeFormat('en-AU',{timeZone:zone,day:'numeric',month:'long',year:'numeric'});
+  const sydney = d => local.format(d).replace(' ', 'T');
+  function seasons(date) {
+    const [year,month] = sydney(date).slice(0,7).split('-').map(Number);
+    const start = year - (month<7?1:0);
+    return [start,start-1,start-2].map(y=>y+'/'+String(y+1).slice(-2));
   }
-
-  window.GB_CONFIG = {
-    // Brevo form endpoints. Grower registrations land in list "Grain Broker - Growers".
-    growerFormEndpoint: "", // was Brevo sibforms; sell → GHL via buyerIntakeUrl
-    // Buyer intake (buy.html) posts to Grain Broker GHL form "Buyer Needs"
-    // (ydhWyeSBO8IfFxYPCQRS). Public submit requires Cloudflare Turnstile token.
-    buyerFormEndpoint: "https://backend.leadconnectorhq.com/forms/submit",
-    buyerGhlFormId: "ydhWyeSBO8IfFxYPCQRS",
-    buyerGhlLocationId: "DJQBTIQasTdt54iPJuny",
-    // GHL's invisible Turnstile site key (from LeadConnector form widget).
-    buyerTurnstileSiteKey: "0x4AAAAAACCpVlau-4k7cJ33",
-    // Inbound webhook backup (no Turnstile). Set when workflow is live.
-    buyerIntakeUrl: "https://gentle-integrating-commitment-riverside.trycloudflare.com", // Cloudflare Worker: upsert+tag (set after deploy)
-    buyerWebhookUrl: "", // abandoned — GHL stays in test-capture mode
-    buyerCheckFormEndpoint: "https://4e07af79.sibforms.com/serve/MUIFAF4JSYeF1sh00OXN8UCwc5-V_9Gl-KVslk6Bmds0o6XTDv8CU5p_zwNTYeUxoSco4CtYM5mCoXR5SSCDCCZ4NGhZpNCQ8ZTjmRTGpT3YMgv94WgN4CDnsUq7dWKkKoHMf0-ShJ6tlaOs9XuyWuG5BRJu4gqSdT_5rFeewo0pLa_CUeOmK2UGS2kSKMB8_HhJyriaWa0Kk_yWnQ==",
-    fallbackEmail: "growers@thegraindesk.com.au",
-    phoneDisplay: "0414 503 466"
-  };
-
-  function auPhone(raw) {
-    var d = (raw || "").replace(/\D/g, "");
-    if (!d) return "";
-    if (d.slice(0, 2) === "61") return d;
-    if (d.charAt(0) === "0") return "61" + d.slice(1);
-    if (d.length === 9) return "61" + d;
-    return "";
+  const text = v=>typeof v==='string'&&v.trim().length>0;
+  function verified(sheet,now) {
+    if(!sheet || sheet.approved!==true || !text(sheet.source) || !Array.isArray(sheet.rows) || !sheet.rows.length) return false;
+    if(!text(sheet.asOf)||!/^\d{4}-\d{2}-\d{2}T\d\d:\d\d:\d\d\+1[01]:00$/.test(sheet.asOf))return false;
+    const at = new Date(sheet.asOf);
+    if (!Number.isFinite(+at) || at>now || sydney(at)!==sheet.asOf.slice(0,19) || sydney(at).slice(0,10)!==sydney(now).slice(0,10)) return false;
+    return sheet.rows.every(r=>r && [r.grain,r.grade,r.zone,r.basis].every(text) && Number.isFinite(r.audPerTonne) && r.audPerTonne>=0.01);
   }
-
-  function localTimezoneLabel() {
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Australia/Sydney";
-      var offsetMin = -new Date().getTimezoneOffset();
-      var sign = offsetMin >= 0 ? "+" : "-";
-      var abs = Math.abs(offsetMin);
-      var hh = String(Math.floor(abs / 60)).padStart(2, "0");
-      var mm = String(abs % 60).padStart(2, "0");
-      return tz + " (GMT" + sign + hh + ":" + mm + ")";
-    } catch (e) {
-      return "Australia/Sydney (GMT+10:00)";
+  if(typeof document==='undefined') {
+    if(typeof module!=='undefined') module.exports={seasons,verified};
+    return;
+  }
+  const one = sel=>document.querySelector(sel);
+  const all = sel=>Array.from(document.querySelectorAll(sel));
+  const menu = one('.menu-btn'), links=one('.nav-links');
+  function toggle(open) {links.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));}
+  menu.addEventListener('click',()=>toggle(!links.classList.contains('open')));
+  links.addEventListener('click',()=>toggle(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){toggle(false);menu.focus()}});
+  // Historic email links may carry contact details. Never forward them to a form.
+  const params=new URLSearchParams(location.search);
+  if (one('iframe') && location.search) {
+    try { history.replaceState(null,'',location.pathname+location.hash); } catch { /* Local preview */ }
+  }
+  if(one('#request')) {
+    const parts=[];
+    for(const [key,title] of Object.entries({commodity:'Grain',grade:'Grade',tonnes:'Tonnes',delivery:'Delivery',window:'Window'})) {
+      const v=(params.get(key)||'').trim();
+      if(v && v.length<=72 && !/[<>{}@]/.test(v))parts.push(title+' · '+v);
     }
+    const need=(params.get('need')||'').trim();
+    if(!parts.length && need && need.length<=160 && !/[<>{}@]/.test(need))parts.push(need);
+    if(parts.length){one('#request-text').textContent=parts.join('\n');one('#request').hidden=false;}
   }
-
-  function buildBuyerNeedsText(payload) {
-    var parts = [];
-    if (payload.COMMODITY) parts.push("Commodity: " + payload.COMMODITY);
-    if (payload.GRADE) parts.push("Grade: " + payload.GRADE);
-    if (payload.TONNES) parts.push("Tonnes: " + payload.TONNES);
-    if (payload.DELIVERY) parts.push("Delivery: " + payload.DELIVERY);
-    if (payload.WINDOW) parts.push("Window: " + payload.WINDOW);
-    if (payload.NOTES) parts.push("Notes: " + payload.NOTES);
-    if (payload.TYPE) parts.push("(" + payload.TYPE + ")");
-    return parts.join("\n");
-  }
-
-  function loadTurnstileApi(done) {
-    if (window.turnstile && typeof window.turnstile.render === "function") {
-      done(null);
-      return;
-    }
-    var existing = document.querySelector("script[data-gb-turnstile]");
-    if (existing) {
-      existing.addEventListener("load", function () { done(null); });
-      existing.addEventListener("error", function () { done(new Error("turnstile-script")); });
-      return;
-    }
-    var s = document.createElement("script");
-    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    s.async = true;
-    s.dataset.gbTurnstile = "1";
-    s.onload = function () { done(null); };
-    s.onerror = function () { done(new Error("turnstile-script")); };
-    document.head.appendChild(s);
-  }
-
-  // Obtain an invisible Turnstile token (required by GHL public forms/submit).
-  function getTurnstileToken(siteKey, done) {
-    if (!siteKey) {
-      done(new Error("missing-sitekey"), null, 0);
-      return;
-    }
-    var started = Date.now();
-    loadTurnstileApi(function (err) {
-      if (err) {
-        done(err, null, Date.now() - started);
-        return;
-      }
-      try {
-        var host = document.getElementById("gb-turnstile-host");
-        if (!host) {
-          host = document.createElement("div");
-          host.id = "gb-turnstile-host";
-          host.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;";
-          document.body.appendChild(host);
-        }
-        host.innerHTML = "";
-        var finished = false;
-        var widgetId = window.turnstile.render(host, {
-          sitekey: siteKey,
-          size: "invisible",
-          callback: function (token) {
-            if (finished) return;
-            finished = true;
-            done(null, token, Date.now() - started);
-          },
-          "error-callback": function () {
-            if (finished) return;
-            finished = true;
-            done(new Error("turnstile-error"), null, Date.now() - started);
-          },
-          "expired-callback": function () {
-            if (finished) return;
-            finished = true;
-            done(new Error("turnstile-expired"), null, Date.now() - started);
-          }
-        });
-        // Invisible widgets usually auto-run; execute is safe if supported.
-        try {
-          if (typeof window.turnstile.execute === "function") {
-            window.turnstile.execute(widgetId);
-          }
-        } catch (e2) {}
-        setTimeout(function () {
-          if (finished) return;
-          finished = true;
-          done(new Error("turnstile-timeout"), null, Date.now() - started);
-        }, 15000);
-      } catch (e) {
-        done(e, null, Date.now() - started);
-      }
-    });
-  }
-
-  function postBuyerToGhl(summary, payload, token, waitedMs, onDone) {
-    var cfg = window.GB_CONFIG;
-    var fields = {
-      full_name: payload.CONTACT || "",
-      phone: payload.PHONE || "",
-      email: payload.EMAIL || "",
-      organization: payload.COMPANY || "",
-      TqNpd1TFkhE487lGHVBV: buildBuyerNeedsText(payload) || String(summary || ""),
-      wo9aHn3xzJsYVwFykxy1: "",
-      Timezone: localTimezoneLabel()
-    };
-
-    var body = new FormData();
-    body.append("formData", JSON.stringify(fields));
-    body.append("locationId", cfg.buyerGhlLocationId);
-    body.append("formId", cfg.buyerGhlFormId);
-    if (token) body.append("turnstileNonInteractiveToken", token);
-
-    var headers = {};
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (tz) headers.timezone = tz;
-    } catch (e) {}
-    if (typeof waitedMs === "number") {
-      headers["x-turnstile-submit-delay-ms"] = String(waitedMs);
-      headers["x-turnstile-non-interactive-wait-ms"] = String(waitedMs);
-    }
-
-    var url = cfg.buyerFormEndpoint
-      + "?formId=" + encodeURIComponent(cfg.buyerGhlFormId)
-      + "&locationId=" + encodeURIComponent(cfg.buyerGhlLocationId);
-
-    fetch(url, { method: "POST", body: body, headers: headers })
-      .then(function (resp) {
-        return resp.text().then(function (text) {
-          var data = null;
-          try { data = text ? JSON.parse(text) : null; } catch (e) {}
-          if (!resp.ok) {
-            var msg = (data && (data.message || data.error || data.statusMessage)) || ("HTTP " + resp.status);
-            var codes = data && data.errorCodes ? " [" + data.errorCodes.join(",") + "]" : "";
-            onDone(false, msg + codes);
-            return;
-          }
-          // Accept typical GHL success shapes; also bare 200.
-          var ok = !data || data.status === true || data.success === true || data.id || data.contactId || data.status === "ok";
-          // Some responses use { status: false, message }
-          if (data && data.status === false) ok = false;
-          onDone(!!ok, ok ? null : ((data && data.message) || "Submit rejected"));
-        });
-      })
-      .catch(function (err) {
-        onDone(false, (err && err.message) || "Network error");
+  function board(now) {
+    const sheet=window.GRAIN_DESK_BIDS;
+    const valid=verified(sheet,now);
+    const quotes=one('#quotes'),body=one('#quotes tbody');
+    quotes.hidden=true;
+    body.replaceChildren();
+    one('#source').textContent='';
+    one('#no-bids').hidden=valid;
+    if(!valid)return;
+    for(const r of sheet.rows) {
+      const row=body.insertRow();
+      [r.grain,r.grade,r.zone,r.basis,r.audPerTonne.toFixed(2)].forEach((v,i)=>{
+        const cell=row.insertCell();cell.textContent=v;if(i===4)cell.className='num';
       });
+    }
+    one('#source').textContent=sheet.source+' · '+display.format(new Date(sheet.asOf))+' at '+sheet.asOf.slice(11,16)+' Sydney time · Indicative only. Confirm a firm bid with Jack.';
+    quotes.hidden=false;
   }
-
-  // Prefer Cloudflare Worker intake (upsert + buyer-needs). Broken GHL inbound webhook disabled.
-  // Do not use forms/submit from this domain — Turnstile site key is hostname-bound to GHL.
-  window.gbSubmit = function (summary, payload, onDone) {
-    var cfg = window.GB_CONFIG;
-    payload = payload || {};
-    function fail(msg) {
-      try { console.error("[The Grain Desk buy submit]", msg); } catch (e) {}
-      onDone(false, msg || "Submit failed");
+  function refresh() {
+    const now=new Date(), [current,previous,older]=seasons(now);
+    all('[data-market-day]').forEach(el=>el.textContent=display.format(now));
+    all('[data-year]').forEach(el=>el.textContent=sydney(now).slice(0,4));
+    all('[data-harvest]').forEach(el=>el.textContent=current+' harvest');
+    const hint=one('#season-guide');
+    if(hint)hint.textContent='Enter '+current+' for this crop. For carryover grain, use the actual season, such as '+previous+', '+older+' or earlier.';
+    if(one('#bids'))board(now);
+  }
+  refresh();
+  window.addEventListener('pageshow',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  window.setInterval(refresh,30000);
+  if(one('#feed')){
+    const labels={au:'Australian grain',world:'Black Sea and world',agtech:'Agtech briefing'};
+    function render(feed) {
+      const list=one('#feed');
+      if(!Array.isArray(window.GB_NEWS))return;
+      list.replaceChildren();
+      for(const n of window.GB_NEWS) {
+        if(feed!=='all' && n.feed!==feed)continue;
+        const article=document.createElement('article');article.className='news-item';
+        for(const [tag,copy,cls] of [['p',labels[n.feed]+' · '+n.date,'meta'],['h2',n.title,''],['p',n.summary,''],['p',n.source,'credit']]) {
+          if(copy){const child=document.createElement(tag);child.textContent=copy;child.className=cls;article.append(child);}
+        }
+        list.append(article);
+      }
+      if(!list.children.length)list.textContent='No reports in this section yet.';
     }
-    function ok() { onDone(true, null); }
-
-    if (cfg.buyerIntakeUrl) {
-      var body = {
-        type: "buyer",
-        EMAIL: payload.EMAIL || "",
-        PHONE: payload.PHONE || "",
-        CONTACT: payload.CONTACT || "",
-        COMPANY: payload.COMPANY || "",
-        COMMODITY: payload.COMMODITY || "",
-        GRADE: payload.GRADE || "",
-        TONNES: payload.TONNES || "",
-        DELIVERY: payload.DELIVERY || "",
-        WINDOW: payload.WINDOW || "",
-        NOTES: payload.NOTES || "",
-        TYPE: payload.TYPE || "",
-        needs: buildBuyerNeedsText(payload) || String(summary || ""),
-        source: "thegraindesk.com.au/buy.html"
-      };
-      var headers = { "Content-Type": "application/json", "Accept": "application/json" };
-      if (cfg.buyerIntakeSecret) headers["X-GrainBroker-Intake"] = cfg.buyerIntakeSecret;
-      fetch(cfg.buyerIntakeUrl, { method: "POST", headers: headers, body: JSON.stringify(body) })
-        .then(function (resp) {
-          return resp.text().then(function (text) {
-            var data = null;
-            try { data = text ? JSON.parse(text) : null; } catch (e) {}
-            if (!resp.ok || !(data && data.ok)) {
-              fail((data && data.error) || ("Intake HTTP " + resp.status));
-              return;
-            }
-            ok();
-          });
-        })
-        .catch(function (err) { fail((err && err.message) || "Intake network error"); });
-      return;
-    }
-
-    fail("Buyer intake not configured — call 0414 503 466");
-  };
-
-  window.gbSubmitGrower = function (fields, onDone) {
-    var cfg = window.GB_CONFIG;
-    if (!cfg.buyerIntakeUrl) {
-      try { console.error("[The Grain Desk sell submit] intake not configured"); } catch (e) {}
-      onDone(false);
-      return;
-    }
-    var body = {
-      type: "grower",
-      name: fields.name || "",
-      email: fields.email || "",
-      phone: fields.phone || "",
-      parcelDetails: fields.parcelDetails || "",
-      source: "thegraindesk.com.au/sell.html"
-    };
-    var headers = { "Content-Type": "application/json", "Accept": "application/json" };
-    if (cfg.buyerIntakeSecret) headers["X-GrainBroker-Intake"] = cfg.buyerIntakeSecret;
-    fetch(cfg.buyerIntakeUrl, { method: "POST", headers: headers, body: JSON.stringify(body) })
-      .then(function (resp) {
-        return resp.text().then(function (text) {
-          var data = null;
-          try { data = text ? JSON.parse(text) : null; } catch (e) {}
-          onDone(!!(resp.ok && data && data.ok));
-        });
-      })
-      .catch(function () { onDone(false); });
-  };
-
-  window.gbSubmitYes = function (fields, onDone) {
-    var cfg = window.GB_CONFIG;
-    if (!cfg.buyerIntakeUrl) {
-      try { console.error("[The Grain Desk yes submit] intake not configured"); } catch (e) {}
-      onDone(false, "intake not configured");
-      return;
-    }
-    var body = {
-      type: "yes",
-      name: fields.name || "",
-      phone: fields.phone || "",
-      postcode: fields.postcode || "",
-      email: fields.email || "",
-      EMAIL: fields.email || "",
-      commodity: fields.commodity || "",
-      grade: fields.grade || "",
-      tonnes: fields.tonnes || "",
-      delivery: fields.delivery || "",
-      window: fields.window || "",
-      need: fields.need || "",
-      contactId: fields.contactId || "",
-      source: "thegraindesk.com.au/yes.html"
-    };
-    var headers = { "Content-Type": "application/json", "Accept": "application/json" };
-    if (cfg.buyerIntakeSecret) headers["X-GrainBroker-Intake"] = cfg.buyerIntakeSecret;
-    fetch(cfg.buyerIntakeUrl, { method: "POST", headers: headers, body: JSON.stringify(body) })
-      .then(function (resp) {
-        return resp.text().then(function (text) {
-          var data = null;
-          try { data = text ? JSON.parse(text) : null; } catch (e) {}
-          if (!resp.ok || !(data && data.ok)) {
-            onDone(false, (data && data.error) || ("Intake HTTP " + resp.status));
-            return;
-          }
-          onDone(true, null);
-        });
-      })
-      .catch(function (err) { onDone(false, (err && err.message) || "Intake network error"); });
-  };
-
-  window.gbSubmitBuyerCheck = function (fields, onDone) {
-    var cfg = window.GB_CONFIG;
-    if (!cfg.buyerCheckFormEndpoint) { onDone(false); return; }
-
-    var data = new FormData();
-    data.append("EMAIL", fields.email || "");
-    data.append("BUYER_DEMAND", fields.demand || "");
-    data.append("email_address_check", "");
-    data.append("locale", "en");
-
-    var endpoint = cfg.buyerCheckFormEndpoint.replace("/serve/", "/v2/serve/");
-
-    fetch(endpoint, { method: "POST", body: data })
-      .then(function (resp) { onDone(resp.ok); })
-      .catch(function () { onDone(false); });
-  };
+    all('.news-tab').forEach(btn=>btn.addEventListener('click',()=>{
+      all('.news-tab').forEach(other=>{other.classList.toggle('sel',other===btn);other.setAttribute('aria-pressed',String(other===btn));});
+      render(btn.dataset.feed);
+    }));
+    render('all');
+  }
 })();
