@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Indicative grain prices. The Grain Desk.</title>
-<meta name="description" content="The Grain Desk indicative track prices for wheat, barley, canola and sorghum across east coast zones, updated every morning. Call us for a firm bid.">
+<meta name="referrer" content="no-referrer">
+<title>Grain prices and current bids | The Grain Desk</title>
+<meta name="description" content="Request a fresh grain bid by grade, volume, location and delivery window. Check the basis and costs of each offer.">
 <link rel="icon" type="image/png" href="assets/grainbroker-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=261217">
 </head>
 <body>
 
@@ -24,64 +25,80 @@
       <ul class="nav-links">
         <li><a href="sell.html">Sell grain</a></li>
         <li><a href="buy.html">Buy grain</a></li>
-        <li><a href="prices.html" aria-current="page">Prices</a></li>
-        <li><a href="news.html">News</a></li>
+        <li><a aria-current="page" href="prices.html">Grain prices</a></li>
+        <li><a href="news.html">Market archive</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a class="nav-cta" href="sell.html">Register your grain</a></li>
+        <li><a class="nav-cta" href="tel:+61414503466">0414 503 466</a></li>
       </ul>
     </nav>
   </div>
 </header>
-
-<section class="price-strip" style="min-height:70dvh">
-  <div class="container">
-    <h1 class="section-title">Indicative prices</h1>
-    <p class="section-sub" id="updated-line"></p>
-    <div id="zones"></div>
-    <div style="background:var(--green-deep);color:#fff;border-radius:12px;padding:30px 34px;margin-top:44px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
-      <div>
-        <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:6px">These are our morning markers, not your price.</h2>
-        <p style="color:#C9D8B2;font-size:15px;max-width:36em">Your parcel's value depends on grade, location and who needs it this week. Call the desk for a firm bid.</p>
-      </div>
-      <a class="btn-register" href="tel:+61414503466">Call 0414 503 466</a>
-    </div>
+<main>
+<section class="price-strip">
+ <div class="container">
+  <p class="eyebrow">East coast grain &nbsp; / &nbsp; <span data-market-day>Market check</span></p>
+  <h1 class="section-title">Grain prices</h1>
+  <p class="intro">A bid depends on grade, tonnes, location and delivery dates. Jack can check what buyers are offering for your parcel.</p>
+  <div id="bids" aria-live="polite">
+   <p class="notice" id="no-bids">No verified prices are posted for today. Call Jack for a current bid.</p>
+   <div id="quotes" hidden>
+    <div class="table-wrap"><table class="price-table" aria-label="Indicative grain prices">
+     <thead><tr><th>Grain</th><th>Grade</th><th>Zone</th><th>Basis</th><th class="num">AUD/t</th></tr></thead><tbody></tbody>
+    </table></div>
+    <p id="source" class="price-note"></p>
+   </div>
   </div>
+  <div class="actions"><a class="btn-register" href="tel:+61414503466">Call 0414 503 466</a>
+   <a class="btn-call" href="sell.html">Request a bid</a>
+   <a class="btn-call" href="buy.html">I’m buying grain</a>
+  </div>
+ </div>
 </section>
-
+<section><div class="container"><h2 class="section-title">Comparing two offers</h2>
+ <p class="section-sub">Start with the same grain, grade and harvest season. Check what each offer leaves you per tonne.</p>
+ <div class="steps"><div class="step"><span class="num">01</span><h3>Check the basis</h3><p>Is the bid ex farm, delivered or for grain held in storage? Check where the buyer takes delivery.</p></div>
+<div class="step"><span class="num">02</span><h3>Allow for costs</h3><p>Confirm freight, handling, storage, quality adjustments and brokerage before comparing the two prices.</p></div>
+<div class="step"><span class="num">03</span><h3>Confirm the timing</h3><p>Ask when the grain needs to move, how long the bid stands and when the buyer will pay.</p></div></div>
+</div></section>
+</main>
 <footer>
   <div class="container">
-    <div class="foot-base" style="border:0;padding:0">
-      <span>&copy; 2026 The Grain Desk. www.thegraindesk.com.au</span>
-      <span><a href="index.html" style="color:inherit">Home</a></span>
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="index.html" style="margin-bottom:14px">
+          <img src="assets/grainbroker-icon.png" alt="" style="height:34px">
+          <span style="font-size:18px">The Grain <b>Desk</b></span>
+        </a>
+        <p style="max-width:26em">Connect. Negotiate. Transact.<br>A relationship grain brokerage for Australia's east coast.</p>
+      </div>
+      <div>
+        <h4>Growers</h4>
+        <a href="sell.html">Register your grain</a>
+        <a href="prices.html">Grain prices</a>
+        <a href="news.html">Market archive</a>
+      </div>
+      <div>
+        <h4>Buyers</h4>
+        <a href="buy.html">Register requirements</a>
+        <a href="about.html">How we work</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+61414503466">0414 503 466</a>
+        <a href="mailto:growers@thegraindesk.com.au">growers@thegraindesk.com.au</a>
+        <a href="mailto:buyers@thegraindesk.com.au">buyers@thegraindesk.com.au</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; <span data-year>2026</span> The Grain Desk. All rights reserved. www.thegraindesk.com.au</span>
+      <span><a href="about.html#privacy">Privacy enquiries</a> &middot; <a href="about.html#terms">Trading enquiries</a></span>
     </div>
   </div>
 </footer>
+<script src="data/prices.js?v=261217"></script>
 
-<script src="data/prices.js"></script>
-<script src="js/site.js"></script>
-<script>
-(function () {
-  document.getElementById("updated-line").textContent =
-    "Updated " + window.GB_PRICES.updated + ". " + window.GB_PRICES.disclaimer;
-  var wrap = document.getElementById("zones");
-  window.GB_PRICES.zones.forEach(function (z) {
-    var h = document.createElement("h2");
-    h.style.cssText = "font-size:1.15rem;font-weight:700;margin:34px 0 14px";
-    h.textContent = z.zone;
-    wrap.appendChild(h);
-    var t = document.createElement("table");
-    t.className = "price-table";
-    t.innerHTML = "<thead><tr><th>Commodity</th><th>Grade</th><th class='num'>$/tonne</th></tr></thead>";
-    var tb = document.createElement("tbody");
-    z.rows.forEach(function (r) {
-      var tr = document.createElement("tr");
-      tr.innerHTML = "<td>" + r.commodity + "</td><td>" + r.grade + "</td><td class='num'>$" + r.price + "</td>";
-      tb.appendChild(tr);
-    });
-    t.appendChild(tb);
-    wrap.appendChild(t);
-  });
-})();
-</script>
+<script src="js/site.js?v=261217"></script>
+
+
 </body>
 </html>
